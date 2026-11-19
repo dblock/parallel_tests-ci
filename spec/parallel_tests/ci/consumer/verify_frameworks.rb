@@ -6,9 +6,7 @@ require 'open3'
 package = Consumer.installed_package
 consumer_env = { 'PTCI_CONSUMER_VERSION' => package.version.to_s }
 Consumer.in_temporary_directory do
-  unless system(Gem.ruby, '-r', 'rspec', '-r', 'parallel_tests-ci', '-e', '')
-    abort 'Default require did not accept RSpec'
-  end
+  abort 'Default require did not accept RSpec' unless system(Gem.ruby, '-r', 'rspec', '-r', 'parallel_tests-ci', '-e', '')
 
   boot = 'require "bundler"; Bundler.require'
   FileUtils.cp(File.expand_path('../minitest/consumer/default/Gemfile', __dir__), 'Gemfile')
