@@ -11,9 +11,7 @@ Consumer.in_temporary_directory do
              'worker-name' => 'Installed "{shard.number}"/{shard.count} ({plan.group_by})' }
   environment = { 'GITHUB_OUTPUT' => 'outputs', 'GITHUB_RUN_ATTEMPT' => '1', 'PTCI_INPUTS' => JSON.generate(inputs) }
   File.write('outputs', '')
-  unless system(environment, Gem.ruby, '-rparallel_tests/ci/github', '-e', 'ParallelTests::CI::GitHub.prepare')
-    abort 'Installed package could not prepare JSON workflow inputs'
-  end
+  abort 'Installed package could not prepare JSON workflow inputs' unless system(environment, Gem.ruby, '-rparallel_tests/ci/github', '-e', 'ParallelTests::CI::GitHub.prepare')
   matrix = JSON.parse(File.readlines('outputs').find { |line| line.start_with?('matrix=') }.delete_prefix('matrix='))
   unless matrix == [{ 'shard' => 1, 'name' => 'Installed "1"/2 (filesize)' },
                     { 'shard' => 2, 'name' => 'Installed "2"/2 (filesize)' }]
@@ -21,9 +19,7 @@ Consumer.in_temporary_directory do
   end
   run = ParallelTests::CI::Run.new('tmp/parallel_tests_ci/plan')
   abort 'Installed package lost nested JSON arguments' unless run.plan.fetch('test_options') == ['--seed', '123']
-  unless run.file_matrix.flat_map { |entry| entry.fetch(:files) }.sort == %w[spec/first.rb spec/second.rb]
-    abort 'Installed package did not assign every file to the standalone matrix'
-  end
+  abort 'Installed package did not assign every file to the standalone matrix' unless run.file_matrix.flat_map { |entry| entry.fetch(:files) }.sort == %w[spec/first.rb spec/second.rb]
   path = [File.dirname(Gem.bin_path('rspec-core', 'rspec')), ENV.fetch('PATH')].join(File::PATH_SEPARATOR)
   matrix.each do |entry|
     shard = entry.fetch('shard')

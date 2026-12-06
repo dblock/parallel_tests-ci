@@ -12,9 +12,7 @@ module ParallelTests
       # Normalizes string segments, since Windows paths would read a colon-containing name as a drive.
       def validate_path(path)
         segments = path.split('/').reject { |segment| segment.empty? || segment == '.' } if safe_string?(path)
-        unless segments&.any? && !segments.include?('..')
-          raise ArgumentError, "Expected a relative repository path: #{path.inspect}"
-        end
+        raise ArgumentError, "Expected a relative repository path: #{path.inspect}" unless segments&.any? && !segments.include?('..')
 
         segments.join('/')
       end

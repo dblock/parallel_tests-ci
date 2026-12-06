@@ -9,14 +9,10 @@ Consumer.in_temporary_directory do
   minitest_run = ParallelTests::CI::Run.prepare(directory: 'minitest-plan', framework: 'minitest', shards: 1,
                                                 test_options: ['--name', '/test_first|no match/'])
   env = { 'PTCI_OBSERVED' => File.expand_path('minitest-observed.txt') }
-  unless minitest_run.run(shard: 1, attempt: 1, directory: 'minitest-results/1', env: env).zero?
-    abort 'Installed Minitest shard failed'
-  end
+  abort 'Installed Minitest shard failed' unless minitest_run.run(shard: 1, attempt: 1, directory: 'minitest-results/1', env: env).zero?
   minitest_timings = minitest_run.collect(directory: 'minitest-results', output: 'minitest-baseline.log')
   observed = File.readlines('minitest-observed.txt', chomp: true)
-  unless observed == ['first'] && minitest_timings.key?('test/first_test.rb')
-    abort "Installed Minitest shard produced #{observed.inspect} and #{minitest_timings.keys.inspect}"
-  end
+  abort "Installed Minitest shard produced #{observed.inspect} and #{minitest_timings.keys.inspect}" unless observed == ['first'] && minitest_timings.key?('test/first_test.rb')
 
   FileUtils.cp(File.expand_path('explicit/Gemfile', __dir__), 'Gemfile')
   boot = 'require "bundler"; Bundler.require'

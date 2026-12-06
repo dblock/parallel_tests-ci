@@ -7,9 +7,7 @@ module Consumer
   def self.installed_package
     installation = File.realpath(ARGV.fetch(0))
     package = Gem.loaded_specs.fetch('parallel_tests-ci')
-    unless File.realpath(package.full_gem_path).start_with?("#{installation}/")
-      abort 'Consumer loaded source instead of the installed archive'
-    end
+    abort 'Consumer loaded source instead of the installed archive' unless File.realpath(package.full_gem_path).start_with?("#{installation}/")
     package
   end
 

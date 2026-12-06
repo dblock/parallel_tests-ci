@@ -2,6 +2,7 @@
 
 ## 0.3.1 (Next)
 
+- [#35](https://github.com/dblock/parallel_tests-ci/pull/35): Lint YAML with RuboCop YAML - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.3.0 (2026/11/27)
