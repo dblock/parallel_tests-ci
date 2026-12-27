@@ -38,8 +38,8 @@ RSpec.describe 'Release references' do # rubocop:disable RSpec/DescribeClass -- 
           version: ReleaseVersion.new(path: 'lib/example/version.rb', constant: 'VERSION'),
           changelog: RubyGemRelease::Changelog::Intridea.new,
           provider: RubyGemRelease::RSpec::Provider.new,
-          destination: RubyGemRelease::RSpec::Destination.new,
-          hosting: RubyGemRelease::RSpec::Hosting.new
+          publisher: RubyGemRelease::RSpec::SimulatedRegistry.new,
+          host: RubyGemRelease::RSpec::SimulatedReleaseHost.new
         ).install_tasks
       RUBY
       project.commit!

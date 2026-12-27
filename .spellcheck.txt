@@ -5,6 +5,7 @@ Capybara
 Copilot
 Coveralls
 Dangerfile
+Dependabot
 Doubrovkine
 ENV
 Gemfile

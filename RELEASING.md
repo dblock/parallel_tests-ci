@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-The Rakefile uses [ruby-gem-release](https://github.com/dblock/ruby-gem-release) with a `RubyConstant` subclass and the `Intridea` adapter. After publication, the version subclass updates this project's versioned README gem and workflow examples to the released version while preparing the next development version.
+The Rakefile uses [ruby-gem-release](https://github.com/dblock/ruby-gem-release) with a `RubyConstant` subclass and the `Intridea` adapter. After publication, the version subclass updates this project's versioned README gem and workflow examples to the released version while preparing the next development version. The `ruby-gem-release` gem in the [Gemfile](Gemfile) and the reusable workflow in `release.yml` must be on the same version, so the gem is pinned exactly, and Dependabot updates them together in one pull request.
 
 Before dispatch, verify:
 

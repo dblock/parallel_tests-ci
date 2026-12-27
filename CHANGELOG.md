@@ -3,6 +3,9 @@
 ## 0.3.1 (Next)
 
 - [#62](https://github.com/dblock/parallel_tests-ci/pull/62): Update Ruby to 4.0.10, RuboCop to 1.93, RuboCop RSpec to 3.11, and `ruby/setup-ruby` to v1.348.0 - [@dblock](https://github.com/dblock).
+- [#63](https://github.com/dblock/parallel_tests-ci/pull/63): Pin GitHub Actions to commit SHAs, and have Dependabot update ruby-gem-release and its release workflow in one pull request - [@dblock](https://github.com/dblock).
+- [#63](https://github.com/dblock/parallel_tests-ci/pull/63): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
+- [#63](https://github.com/dblock/parallel_tests-ci/pull/63): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.3.0 (2026/11/27)
